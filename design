@@ -1,0 +1,32 @@
+module single_port_ram(
+    input  logic [7:0] data_a,
+    input  logic [5:0] addr_a,
+    input  logic clk,
+    input  logic rst,
+    input  logic wr_a,
+    input  logic rd_a,
+    output logic [7:0] q_a
+);
+
+logic [7:0] ram [63:0];
+logic invalid;
+
+always_ff @(posedge clk) begin
+    if (rst) begin
+        invalid <= 0;
+        q_a <= 0;
+    end 
+    else begin
+        if (rd_a && wr_a) begin
+            invalid <= 1;
+        end
+        else if (rd_a) begin
+            q_a <= ram[addr_a];
+        end
+        else if (wr_a) begin
+            ram[addr_a] <= data_a;
+        end
+    end
+end
+
+endmodule
